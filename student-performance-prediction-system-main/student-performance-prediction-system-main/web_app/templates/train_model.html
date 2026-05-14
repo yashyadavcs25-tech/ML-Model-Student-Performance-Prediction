@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Train Model{% endblock %}
+
+{% block extra_css %}
+<style>
+    .training-container {
+        max-width: 800px;
+        margin: 50px auto;
+    }
+    .metrics-card {
+        display: none;
+        margin-top: 30px;
+    }
+    .training-spinner {
+        display: none;
+        text-align: center;
+        margin: 30px 0;
+    }
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="training-container">
+    <div class="card">
+        <div class="card-header text-center">
+            <h3>🤖 Train Machine Learning Model</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <h5>📁 Data File: {{ filename }}</h5>
+                <p>Click the button below to train a Random Forest model on your processed data.</p>
+            </div>
+
+            <div class="text-center">
+                <button id="trainBtn" class="btn btn-primary btn-lg" onclick="trainModel()">
+                    🚀 Start Training
+                </button>
+            </div>
+
+            <!-- Training Spinner -->
+            <div id="trainingSpinner" class="training-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Training...</span>
+                </div>
+                <p class="mt-3">Training model... Please wait</p>
+            </div>
+
+            <!-- Metrics Display -->
+            <div id="metricsCard" class="metrics-card">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">✅ Model Training Complete!</h5>
+                        <div id="metricsContent"></div>
+                        
+                        <div class="mt-4 text-center">
+                            <a href="{{ url_for('predict') }}" class="btn btn-success btn-lg">
+                                🔮 Make Predictions
+                            </a>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-info btn-lg">
+                                📊 View Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <div id="errorCard" class="alert alert-danger" style="display: none; margin-top: 20px;">
+                <h5>❌ Training Failed</h5>
+                <p id="errorMessage"></p>
+                <button class="btn btn-warning" onclick="location.reload()">Try Again</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function trainModel() {
+    const trainBtn = document.getElementById('trainBtn');
+    const spinner = document.getElementById('trainingSpinner');
+    const metricsCard = document.getElementById('metricsCard');
+    const errorCard = document.getElementById('errorCard');
+    
+    // Show spinner, hide button
+    trainBtn.style.display = 'none';
+    spinner.style.display = 'block';
+    metricsCard.style.display = 'none';
+    errorCard.style.display = 'none';
+    
+    // Call API
+    fetch('/train-model-api/{{ filename }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        spinner.style.display = 'none';
+        
+        if (data.success) {
+            // Show metrics
+            const metricsContent = document.getElementById('metricsContent');
+            let metricsHtml = '<div class="row">';
+            
+            for (const [key, value] of Object.entries(data.metrics)) {
+                const displayValue = typeof value === 'number' ? value.toFixed(4) : value;
+                metricsHtml += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6>${key.toUpperCase()}</h6>
+                                <h4 class="text-primary">${displayValue}</h4>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            metricsHtml += '</div>';
+            metricsHtml += `<p class="mt-3"><strong>Features used:</strong> ${data.features.length} features</p>`;
+            metricsContent.innerHTML = metricsHtml;
+            
+            metricsCard.style.display = 'block';
+        } else {
+            throw new Error(data.error || 'Training failed');
+        }
+    })
+    .catch(error => {
+        spinner.style.display = 'none';
+        document.getElementById('errorMessage').textContent = error.message;
+        errorCard.style.display = 'block';
+    });
+}
+</script>
+{% endblock %}

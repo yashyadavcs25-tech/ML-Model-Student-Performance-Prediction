@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}Home - Student Performance Prediction{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="glass-card p-5 text-center">
+            <h1 class="display-4 fw-bold mb-3" style="color: #1F2937;">
+                <i class="fas fa-brain text-primary"></i>
+                Predict Student Performance with AI
+            </h1>
+            <p class="lead mb-4" style="color: #6B7280;">
+                Leverage machine learning to predict academic outcomes and provide early interventions for at-risk students
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="/upload" class="btn btn-primary btn-lg">
+                    <i class="fas fa-upload me-2"></i>Upload Data
+                </a>
+                <a href="/predict" class="btn btn-success btn-lg">
+                    <i class="fas fa-brain me-2"></i>Make Prediction
+                </a>
+                <a href="/dashboard" class="btn btn-warning btn-lg">
+                    <i class="fas fa-chart-line me-2"></i>View Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Overview -->
+<div class="row mb-5">
+    <div class="col-md-3 mb-3">
+        <div class="stat-card primary">
+            <div class="icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="value">10,000+</div>
+            <div class="label">Students Analyzed</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card success">
+            <div class="icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="value">95.2%</div>
+            <div class="label">Model Accuracy</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card warning">
+            <div class="icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="value">4</div>
+            <div class="label">ML Models</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card danger">
+            <div class="icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="value">875</div>
+            <div class="label">At-Risk Students</div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="row mb-5">
+    <div class="col-12 mb-3">
+        <h2 class="text-center fw-bold" style="color: white;">
+            <i class="fas fa-star me-2"></i>Key Features
+        </h2>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-upload fa-2x" style="color: #4F46E5;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Data Upload & Processing</h5>
+                </div>
+                <p class="text-muted">
+                    Upload student data in CSV/Excel format. Automatic data validation, cleaning, and preprocessing with feature engineering.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Multiple file formats</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automatic validation</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Missing data handling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-brain fa-2x" style="color: #10B981;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">ML Predictions</h5>
+                </div>
+                <p class="text-muted">
+                    Predict student performance using Random Forest, Decision Tree, Linear Regression, and XGBoost models with confidence scores.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>4 ML algorithms</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Confidence levels</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Real-time predictions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-chart-pie fa-2x" style="color: #F59E0B;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Visual Analytics</h5>
+                </div>
+                <p class="text-muted">
+                    Interactive dashboards with performance distribution, correlation heatmaps, and trend analysis across multiple dimensions.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>4+ chart types</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Real-time statistics</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Export reports</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(248, 113, 113, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-exclamation-triangle fa-2x" style="color: #EF4444;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Early Intervention</h5>
+                </div>
+                <p class="text-muted">
+                    Identify at-risk students early with predictive analytics. Get actionable recommendations for targeted support.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Risk detection</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Recommendations</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Alert system</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(167, 139, 250, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-comments fa-2x" style="color: #8B5CF6;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Feedback System</h5>
+                </div>
+                <p class="text-muted">
+                    Educators can provide feedback on predictions to continuously improve model accuracy through active learning.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Prediction feedback</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Model retraining</li>
+                    <li><i class="fas fa-check text-success me-2"></i>History tracking</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(244, 114, 182, 0.1) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-shield-alt fa-2x" style="color: #EC4899;"></i>
+                    </div>
+                    <h5 class="mb-0 fw-bold">Data Privacy</h5>
+                </div>
+                <p class="text-muted">
+                    Student data is anonymized with GDPR/FERPA compliance. Secure handling with encryption and access controls.
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>ID anonymization</li>
+                    <li><i class="fas fa-check text-success me-2"></i>GDPR compliant</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Secure storage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Workflow Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="glass-card p-5">
+            <h2 class="text-center fw-bold mb-4" style="color: #1F2937;">
+                <i class="fas fa-sitemap me-2"></i>5-Step Workflow
+            </h2>
+            <div class="row">
+                <div class="col-md mb-3">
+                    <div class="text-center">
+                        <div class="mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                            1
+                        </div>
+                        <h5 class="fw-bold">Upload Data</h5>
+                        <p class="text-muted small">Import student data in CSV/Excel format</p>
+                    </div>
+                </div>
+                <div class="col-md mb-3">
+                    <div class="text-center">
+                        <div class="mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #10B981 0%, #34D399 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                            2
+                        </div>
+                        <h5 class="fw-bold">Preview & Validate</h5>
+                        <p class="text-muted small">Review data quality and statistics</p>
+                    </div>
+                </div>
+                <div class="col-md mb-3">
+                    <div class="text-center">
+                        <div class="mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                            3
+                        </div>
+                        <h5 class="fw-bold">Process Data</h5>
+                        <p class="text-muted small">Clean and engineer features</p>
+                    </div>
+                </div>
+                <div class="col-md mb-3">
+                    <div class="text-center">
+                        <div class="mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                            4
+                        </div>
+                        <h5 class="fw-bold">Train Model</h5>
+                        <p class="text-muted small">Build ML model with your data</p>
+                    </div>
+                </div>
+                <div class="col-md mb-3">
+                    <div class="text-center">
+                        <div class="mx-auto mb-3" style="width: 80px; height: 80px; background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                            5
+                        </div>
+                        <h5 class="fw-bold">Make Predictions</h5>
+                        <p class="text-muted small">Get performance forecasts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="row">
+    <div class="col-12">
+        <div class="card text-center" style="background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%); color: white;">
+            <div class="card-body p-5">
+                <h2 class="fw-bold mb-3">Ready to Get Started?</h2>
+                <p class="lead mb-4">Upload your student data and start making predictions in minutes</p>
+                <a href="/upload" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Start Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

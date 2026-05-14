@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="mb-4">📊 Performance Analytics Dashboard</h2>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2">Total Students</h6>
+                    <h2 class="mb-0">{{ stats.total_students }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2">Avg Attendance</h6>
+                    <h2 class="mb-0">{{ stats.avg_attendance }}%</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2">Avg Grade</h6>
+                    <h2 class="mb-0">{{ stats.avg_grade }}%</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2">At Risk Students</h6>
+                    <h2 class="mb-0">{{ stats.at_risk_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if charts %}
+    <!-- Charts Section -->
+    <div class="row">
+        <!-- Performance Distribution Chart -->
+        {% if charts.performance_dist %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Performance Category Distribution</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="data:image/png;base64,{{ charts.performance_dist }}" 
+                         class="img-fluid" 
+                         alt="Performance Distribution">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Attendance vs Grade Chart -->
+        {% if charts.attendance_grade %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Attendance vs Final Grade</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="data:image/png;base64,{{ charts.attendance_grade }}" 
+                         class="img-fluid" 
+                         alt="Attendance vs Grade">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Study Hours Distribution -->
+        {% if charts.study_hours %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Study Hours Distribution</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="data:image/png;base64,{{ charts.study_hours }}" 
+                         class="img-fluid" 
+                         alt="Study Hours Distribution">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Correlation Heatmap -->
+        {% if charts.correlation %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Feature Correlation Matrix</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="data:image/png;base64,{{ charts.correlation }}" 
+                         class="img-fluid" 
+                         alt="Correlation Heatmap">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <!-- No Data Message -->
+    <div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">No Data Available</h4>
+        <p>No processed data found to generate visualizations. Please upload and process some student data first.</p>
+        <hr>
+        <p class="mb-0">
+            <a href="/upload" class="btn btn-primary">Upload Data</a>
+        </p>
+    </div>
+    {% endif %}
+    
+    <!-- Actions -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Quick Actions</h5>
+                    <a href="/upload" class="btn btn-primary me-2">📤 Upload New Data</a>
+                    <a href="/predict" class="btn btn-success me-2">🔮 Make Prediction</a>
+                    <a href="/feedback-history" class="btn btn-info">📝 View Feedback</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border: none;
+        border-radius: 8px;
+    }
+    .card-header {
+        border-bottom: 2px solid #dee2e6;
+        font-weight: 500;
+    }
+    .card img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+{% endblock %}

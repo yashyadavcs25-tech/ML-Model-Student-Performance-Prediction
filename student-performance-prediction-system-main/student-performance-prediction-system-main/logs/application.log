@@ -1,0 +1,18 @@
+2026-05-15 01:43:57 - web_app - [32mINFO[0m - Home page accessed
+2026-05-15 01:44:31 - web_app - [32mINFO[0m - Dashboard accessed
+2026-05-15 01:44:35 - web_app - [33mWARNING[0m - No processed data files found
+2026-05-15 01:47:31 - web_app - [32mINFO[0m - File uploaded: student_performance_dataset.csv
+2026-05-15 01:47:32 - web_app - [32mINFO[0m - Data preview generated for: student_performance_dataset.csv
+2026-05-15 01:47:39 - web_app - [32mINFO[0m - Data processed and saved: processed_student_performance_dataset.csv
+2026-05-15 01:47:41 - web_app - [32mINFO[0m - Model trained successfully with metrics: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0}
+2026-05-15 01:48:45 - web_app - [32mINFO[0m - Home page accessed
+2026-05-15 01:49:10 - web_app - [32mINFO[0m - File uploaded: student_performance_large_missing.csv
+2026-05-15 01:49:11 - web_app - [32mINFO[0m - Data preview generated for: student_performance_large_missing.csv
+2026-05-15 01:49:15 - web_app - [32mINFO[0m - Data processed and saved: processed_student_performance_large_missing.csv
+2026-05-15 01:49:17 - web_app - [32mINFO[0m - Model trained successfully with metrics: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0}
+2026-05-15 01:50:42 - web_app - [32mINFO[0m - Home page accessed
+2026-05-15 01:50:59 - web_app - [32mINFO[0m - File uploaded: student_performance_large_missing.csv
+2026-05-15 01:50:59 - web_app - [32mINFO[0m - Data preview generated for: student_performance_large_missing.csv
+2026-05-15 01:51:11 - web_app - [32mINFO[0m - Data processed and saved: processed_student_performance_large_missing.csv
+2026-05-15 01:51:17 - web_app - [32mINFO[0m - Model trained successfully with metrics: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0}
+2026-05-15 01:51:47 - web_app - [32mINFO[0m - Prediction made for student: std-2915

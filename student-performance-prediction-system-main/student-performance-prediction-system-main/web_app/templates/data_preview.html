@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Data Preview{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <h2>📊 Data Preview: {{ filename }}</h2>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Rows</h5>
+                <h2 class="text-primary">{{ stats.rows }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Columns</h5>
+                <h2 class="text-info">{{ stats.columns }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Missing Values</h5>
+                <h2 class="text-warning">{{ stats.missing_values }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Duplicates</h5>
+                <h2 class="text-danger">{{ stats.duplicates }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Validation Results -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>
+                    ✅ Validation Results
+                    {% if validation.is_valid %}
+                        <span class="badge bg-success">Valid</span>
+                    {% else %}
+                        <span class="badge bg-danger">Issues Found</span>
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if validation.errors %}
+                    <h6 class="text-danger">Errors:</h6>
+                    <ul>
+                        {% for error in validation.errors %}
+                            <li class="text-danger">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                
+                {% if validation.warnings %}
+                    <h6 class="text-warning">Warnings:</h6>
+                    <ul>
+                        {% for warning in validation.warnings %}
+                            <li class="text-warning">{{ warning }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                
+                {% if not validation.errors and not validation.warnings %}
+                    <p class="text-success">✓ No issues found! Data looks good.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Data Preview Table -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>📋 Data Preview (First 10 Rows)</h5>
+            </div>
+            <div class="card-body" style="overflow-x: auto;">
+                {{ df_preview | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Columns List -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>📑 Columns ({{ columns | length }})</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for col in columns %}
+                        <div class="col-md-4 mb-2">
+                            <span class="badge bg-secondary">{{ col }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-4 mb-5">
+    <div class="col-12 text-center">
+        <form method="POST" action="{{ url_for('process_data', filename=filename) }}">
+            <button type="submit" class="btn btn-primary btn-lg">
+                ▶️ Process & Clean Data
+            </button>
+        </form>
+        <a href="{{ url_for('upload') }}" class="btn btn-secondary btn-lg mt-2">
+            ⬅️ Upload Different File
+        </a>
+    </div>
+</div>
+
+{% endblock %}

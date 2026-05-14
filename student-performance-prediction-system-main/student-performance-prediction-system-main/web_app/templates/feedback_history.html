@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Feedback History{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <h2>📝 Educator Feedback History</h2>
+        <p class="text-muted">Track prediction accuracy and continuous model improvement</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Feedback</h5>
+                <h2 class="text-primary">{{ stats.total }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">✓ Accurate</h5>
+                <h2 class="text-success">{{ stats.accurate }}</h2>
+                {% if stats.total > 0 %}
+                <small>{{ "%.1f"|format((stats.accurate / stats.total) * 100) }}%</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">✗ Inaccurate</h5>
+                <h2 class="text-danger">{{ stats.inaccurate }}</h2>
+                {% if stats.total > 0 %}
+                <small>{{ "%.1f"|format((stats.inaccurate / stats.total) * 100) }}%</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">~ Partial</h5>
+                <h2 class="text-warning">{{ stats.partial }}</h2>
+                {% if stats.total > 0 %}
+                <small>{{ "%.1f"|format((stats.partial / stats.total) * 100) }}%</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Model Retraining -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">🔄 Continuous Model Improvement</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    Collected feedback helps improve model accuracy over time. 
+                    When sufficient feedback with actual outcomes is available, you can retrain the model.
+                </p>
+                <button id="retrainBtn" class="btn btn-primary" onclick="retrainModel()">
+                    🤖 Retrain Model with Feedback
+                </button>
+                <small class="text-muted d-block mt-2">
+                    Note: Requires at least 10 feedback entries with actual performance values
+                </small>
+                
+                <div id="retrainSuccess" class="alert alert-success mt-3" style="display: none;"></div>
+                <div id="retrainError" class="alert alert-danger mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Table -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>📋 All Feedback Entries ({{ feedback|length }})</h5>
+            </div>
+            <div class="card-body">
+                {% if feedback %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Student ID</th>
+                                <th>Predicted</th>
+                                <th>Actual</th>
+                                <th>Accuracy</th>
+                                <th>Confidence</th>
+                                <th>Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in feedback|reverse %}
+                            <tr>
+                                <td>{{ entry.timestamp[:19] }}</td>
+                                <td>{{ entry.student_id }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if entry.predicted_category == 'Excellent' %}bg-success
+                                        {% elif entry.predicted_category == 'Average' %}bg-warning
+                                        {% else %}bg-danger{% endif %}">
+                                        {{ entry.predicted_category }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if entry.actual_category %}
+                                        <span class="badge 
+                                            {% if entry.actual_category == 'Excellent' %}bg-success
+                                            {% elif entry.actual_category == 'Average' %}bg-warning
+                                            {% else %}bg-danger{% endif %}">
+                                            {{ entry.actual_category }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">Not provided</span>
+                                    {% endif %}
+                                    {% if entry.actual_grade %}
+                                        <br><small>Grade: {{ entry.actual_grade }}</small>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if entry.accuracy == 'accurate' %}
+                                        <span class="badge bg-success">✓ Accurate</span>
+                                    {% elif entry.accuracy == 'inaccurate' %}
+                                        <span class="badge bg-danger">✗ Inaccurate</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">~ Partial</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ "%.1f"|format(entry.confidence) }}%</td>
+                                <td>
+                                    {% if entry.comments %}
+                                        <small>{{ entry.comments[:50] }}{% if entry.comments|length > 50 %}...{% endif %}</small>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No feedback entries yet. Start making predictions and submit feedback to track model performance!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Prediction</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-info">View Dashboard</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Home</a>
+    </div>
+</div>
+
+<script>
+function retrainModel() {
+    const btn = document.getElementById('retrainBtn');
+    const successDiv = document.getElementById('retrainSuccess');
+    const errorDiv = document.getElementById('retrainError');
+    
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Retraining...';
+    successDiv.style.display = 'none';
+    errorDiv.style.display = 'none';
+    
+    fetch('/retrain-model', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        btn.disabled = false;
+        btn.innerHTML = '🤖 Retrain Model with Feedback';
+        
+        if (data.success) {
+            successDiv.textContent = data.message;
+            successDiv.style.display = 'block';
+        } else {
+            throw new Error(data.error);
+        }
+    })
+    .catch(error => {
+        btn.disabled = false;
+        btn.innerHTML = '🤖 Retrain Model with Feedback';
+        errorDiv.textContent = error.message;
+        errorDiv.style.display = 'block';
+    });
+}
+</script>
+
+{% endblock %}
